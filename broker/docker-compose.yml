@@ -1,0 +1,27 @@
+services:
+  # 1. MQTT Брокер
+  mosquitto:
+    image: eclipse-mosquitto
+    container_name: mqtt_broker
+    ports:
+      - "1883:1883"   # Звичайний MQTT
+      - "9001:9001"   # WebSockets (для сайту)
+    volumes:
+      # Файл конфігурації лежить поруч з docker-compose.yml
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf
+      - mosquitto_data:/mosquitto/data
+      - mosquitto_log:/mosquitto/log
+
+  # 2. Веб-сервер для вашого HTML
+  web-client:
+    image: nginx:alpine
+    container_name: mqtt_web_client
+    ports:
+      - "8080:80"     # Сайт буде доступний на localhost:8080
+    volumes:
+      # Монтуємо файл index.html з папки web
+      - ./web/index.html:/usr/share/nginx/html/index.html:ro
+
+volumes:
+  mosquitto_data:
+  mosquitto_log:
