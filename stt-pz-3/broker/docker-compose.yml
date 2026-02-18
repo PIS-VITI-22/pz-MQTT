@@ -1,0 +1,10 @@
+﻿services:
+  mqtt-broker:
+    image: eclipse-mosquitto:latest
+    container_name: mosquitto_broker
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    # Ми запускаємо брокер з командами прямо тут, ігноруючи зовнішній файл
+    command: mosquitto -c /mosquitto-no-auth.conf
+    restart: always
