@@ -1,0 +1,15 @@
+# MQTT Broker data (Mosquitto)
+stt-pz-3/broker/data/
+stt-pz-3/broker/log/
+
+# IDE settings
+.idea/
+.vscode/
+*.swp
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Temp files
+*.log
