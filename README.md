@@ -1,63 +1,60 @@
-# Practical lesson pz-MQTT  
-# Розгортання та налаштування MQTT-брокера  
+# Лабораторна робота: Розгортання MQTT-брокера
 
-> У цьому занятті студенти отримують практичні навички роботи з MQTT-брокером.  
-> Мета — навчитися розгортати брокер,та обмін повідомленнями за допомогою публікації/підписки.
+## Про що лабораторна робота
 
----
-
-## What need to do:
-* Розгорнути MQTT-брокер (Mosquitto / EMQX / HiveMQ)
-* Налаштувати базову конфігурацію сервісу  
-* Ознайомитись із принципами роботи MQTT-протоколу  
-* Виконати публікацію та підписку на MQTT-топіки через Postman або інший MQTT-клієнт  
-* Перевірити працездатність сервісу через інструменти тестування  
+Мета цієї лабораторної роботи — отримати практичні навички роботи з IoT-протоколом **MQTT**.  
+У ході виконання роботи я розгорнув власний MQTT-брокер **Eclipse Mosquitto** за допомогою Docker, налаштував конфігурацію та перевірив обмін повідомленнями за принципом **Publish / Subscribe**.
 
 ---
 
-## Acceptance criteria
-* Студент розгорнув MQTT-брокер або локально / у Docker  
-* Мінімальна конфігурація працює стабільно  
-* Студент розуміє основні поняття MQTT:
-  * Topic  
-  * Publish  
-  * Subscribe  
-  * QoS  
-* Виконано демонстрацію Publish/Subscribe через Postman або інший клієнт  
-* Усі команди, налаштування та тести описані в README.md  
-* Надано скріншоти або лог дії Publish/Subscribe (за потреби)  
-* Завдання оформлене відповідно до структури проєкту  
+## Структура проєкту
+```text
+stt-pz-3/
+├── broker/
+│   ├── mosquitto.conf       # Налаштування брокера (порт 1883, анонімний доступ)
+│   └── docker-compose.yml   # Docker Compose для запуску Mosquitto
+├── screenshots/
+│   └── pub-sub.png
+├── .editorconfig
+├── .gitignore
+└── README.md
+```
 
 ---
 
-## Getting started
+## Як запустити
 
-
-```bash
-docker compose up
-
+Перейдіть до папки з конфігурацією брокера та запустіть контейнер:
+```text
+cd broker
+docker compose up -d
 ```
 
-```
-├── stt-pz-3
-│   ├── broker
-│   │   ├── <mqtt>.conf     # конфігурація MQTT (якщо застосовується)
-│   │   ├── docker-compose.yml # варіант розгортання брокера
-│   ├── screenshots            # докази роботи Publish/Subscribe або Gateway routes
-│   ├── .editorconfig
-│   ├── .gitignore
-│   ├── README.md
-└──
+Брокер буде доступний за адресою: `mqtt://localhost:1883`
 
-```
-## Usfull links
+---
 
-[MQTT Essentials](https://www.hivemq.com/mqtt-essentials/)
+## Основні поняття MQTT
 
-[EMQX Documentation](https://www.emqx.io/docs/en/latest/)
+### Topic (топік)
+Ієрархічна адреса, наприклад `sensor/temperature`. Брокер маршрутизує повідомлення між клієнтами за топіками.
 
-[Eclipse Mosquitto](https://mosquitto.org/)
+### Publish (публікація)
+Надсилання повідомлення клієнтом у певний топік брокера.
 
-[MQTT with Postman](https://learning.postman.com/docs/sending-mqtt-messages/intro-to-mqtt/)
+### Subscribe (підписка)
+Клієнт підписується на топік і отримує всі нові повідомлення, які надходять у нього.
 
-[NGINX API Gateway](https://docs.nginx.com/nginx/admin-guide/api-gateway/)
+### QoS (Quality of Service)
+
+| Рівень | Назва | Опис |
+|--------|-------|------|
+| QoS 0 | At most once | Відправив і забув, без гарантій |
+| QoS 1 | At least once | Гарантована доставка, можливі дублікати |
+| QoS 2 | Exactly once | Рівно один раз, найнадійніше |
+
+---
+
+## Висновок
+
+У результаті виконання лабораторної роботи я навчився розгортати MQTT-брокер за допомогою Docker, працювати з конфігурацією Mosquitto та перевіряти обмін повідомленнями між клієнтами. Отримані знання можна використовувати для подальшої роботи з IoT-системами.
