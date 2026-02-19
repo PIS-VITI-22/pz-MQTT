@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<body style="font-family: Arial; padding: 20px;">
+    <h2>Сервіс 1: Відправник 📨</h2>
+    
+    <input type="text" id="messageInput" placeholder="Напишіть щось..." style="padding: 10px; width: 250px;">
+    <button onclick="send()" style="padding: 10px; cursor: pointer;">Надіслати</button>
+    
+    <p id="st" style="color: blue;">Статус: Підключення...</p>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/paho-mqtt/1.0.1/mqttws31.min.js"></script>
+    <script>
+        const client = new Paho.MQTT.Client("localhost", 9001, "client_sender_" + Math.random());
+        
+        client.connect({onSuccess: () => { 
+            document.getElementById("st").innerText = "є підключення!"; 
+            document.getElementById("st").style.color = "green";
+        }});
+
+        function send() {
+            let userText = document.getElementById("messageInput").value;
+            if (!userText) userText = "Порожнє повідомлення"; 
+
+            let msg = new Paho.MQTT.Message(userText);
+            msg.destinationName = "websocket/test";
+            client.send(msg);
+            
+            console.log("Відправлено: " + userText);
+        }
+    </script>
+</body>
+</html>

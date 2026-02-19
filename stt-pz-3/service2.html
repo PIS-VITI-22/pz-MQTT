@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<body style="font-family: Arial; padding: 20px;">
+    <h2>Сервіс 2: Отримувач 📥</h2>
+    <p id="st">Статус: Підключення...</p>
+    
+    <div id="out" style="border: 2px solid #333; padding: 15px; min-height: 50px; background: #f9f9f9; border-radius: 5px;">
+        Очікування повідомлення...
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/paho-mqtt/1.0.1/mqttws31.min.js"></script>
+    <script>
+        const client = new Paho.MQTT.Client("localhost", 9001, "client_receiver_" + Math.random());
+
+        // Функція, що спрацьовує при отриманні повідомлення
+        client.onMessageArrived = (m) => {
+            document.getElementById("out").innerHTML = "<b>Отримано:</b> " + m.payloadString;
+            console.log("Отримано: " + m.payloadString);
+        };
+
+        client.connect({onSuccess: () => { 
+            document.getElementById("st").innerText = "Слухаю топік: websocket/test";
+            // ПІДПИСКА на той самий топік, що й у відправника
+            client.subscribe("websocket/test"); 
+        }});
+    </script>
+</body>
+</html>
