@@ -1,53 +1,101 @@
-# Practical lesson pz-MQTT  
-# Розгортання та налаштування MQTT-брокера  
+# PZ-MQTT Project
 
-> У цьому занятті студенти отримують практичні навички роботи з MQTT-брокером.  
-> Мета — навчитися розгортати брокер,та обмін повідомленнями за допомогою публікації/підписки.
+A microservices project using MQTT (Message Queuing Telemetry Transport) for communication between services via an Eclipse Mosquitto broker.
 
----
+## Project Structure
 
-## What need to do:
-* Розгорнути MQTT-брокер (Mosquitto / EMQX / HiveMQ)
-* Налаштувати базову конфігурацію сервісу  
-* Ознайомитись із принципами роботи MQTT-протоколу  
-* Виконати публікацію та підписку на MQTT-топіки через Postman або інший MQTT-клієнт  
-* Перевірити працездатність сервісу через інструменти тестування  
+```
+pz-MQTT/
+├── broker/
+│   ├── mosquitto.conf       # Mosquitto broker configuration
+│   └── docker-compose.yml   # Docker Compose setup for broker
+├── services/
+│   ├── service-a/           # Consumer service
+│   │   ├── Dockerfile
+│   │   ├── package.json
+│   │   └── index.js
+│   └── service-b/           # Producer service
+│       ├── Dockerfile
+│       ├── package.json
+│       └── index.js
+├── screenshots/             # Project screenshots
+├── .editorconfig           # Editor configuration
+├── .gitignore              # Git ignore patterns
+└── README.md               # This file
+```
 
----
+## Getting Started
 
-## Acceptance criteria
-* Студент розгорнув MQTT-брокер або локально / у Docker  
-* Мінімальна конфігурація працює стабільно  
-* Студент розуміє основні поняття MQTT:
-  * Topic  
-  * Publish  
-  * Subscribe  
-  * QoS  
-* Виконано демонстрацію Publish/Subscribe через Postman або інший клієнт  
-* Усі команди, налаштування та тести описані в README.md  
-* Надано скріншоти або лог дії Publish/Subscribe (за потреби)  
-* Завдання оформлене відповідно до структури проєкту  
+### Prerequisites
+- Docker & Docker Compose
+- Node.js 16+ (for local development)
 
----
+### Running with Docker Compose
 
-## Getting started
-
-
+1. **Start the MQTT broker:**
 ```bash
-docker compose up
-
+cd broker
+docker-compose up -d
 ```
 
+2. **Start the services:**
+
+For Service A:
+```bash
+cd services/service-a
+docker build -t service-a .
+docker run --network broker_pz-network -e MQTT_BROKER=mqtt://mosquitto:1883 service-a
 ```
-├── stt-pz-3
-│   ├── broker
-│   │   ├── <mqtt>.conf     # конфігурація MQTT (якщо застосовується)
-│   │   ├── docker-compose.yml # варіант розгортання брокера
-│   ├── screenshots            # докази роботи Publish/Subscribe або Gateway routes
-│   ├── .editorconfig
-│   ├── .gitignore
-│   ├── README.md
-└──
+
+For Service B:
+```bash
+cd services/service-b
+docker build -t service-b .
+docker run --network broker_pz-network -e MQTT_BROKER=mqtt://mosquitto:1883 service-b
+```
+
+### Running Locally (without Docker)
+
+1. Start the Mosquitto broker (install locally or use Docker):
+```bash
+docker run -p 1883:1883 -p 9001:9001 eclipse-mosquitto
+```
+
+2. In separate terminals:
+
+Service A:
+```bash
+cd services/service-a
+npm install
+npm start
+```
+
+Service B:
+```bash
+cd services/service-b
+npm install
+npm start
+```
+
+## Services
+
+### Service A (Consumer)
+- Connects to MQTT broker
+- Subscribes to `test/#` topic
+- Logs all received messages
+
+### Service B (Producer)
+- Connects to MQTT broker
+- Publishes a test message every 5 seconds to `test/service-b` topic
+
+## Configuration
+
+### Environment Variables
+- `MQTT_BROKER`: MQTT broker address (default: `mqtt://localhost:1883`)
+
+## License
+
+MIT
 
 ```
 ## Usfull links

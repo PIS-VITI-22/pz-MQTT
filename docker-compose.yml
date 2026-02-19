@@ -1,0 +1,32 @@
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: stt-mosquitto
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    volumes:
+      - ./broker/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+    restart: unless-stopped
+
+  service-a:
+    build: ./services/service-a
+    container_name: stt-service-a
+    environment:
+      - MQTT_URL=mqtt://mosquitto:1883
+    ports:
+      - "3001:3001"
+    depends_on:
+      - mosquitto
+    restart: unless-stopped
+
+  service-b:
+    build: ./services/service-b
+    container_name: stt-service-b
+    environment:
+      - MQTT_URL=mqtt://mosquitto:1883
+    ports:
+      - "3002:3002"
+    depends_on:
+      - mosquitto
+    restart: unless-stopped
