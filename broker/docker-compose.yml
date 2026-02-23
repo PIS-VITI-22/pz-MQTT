@@ -1,0 +1,37 @@
+services:
+  mosquitto:
+    image: eclipse-mosquitto:latest
+    container_name: mqtt_broker
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    volumes:
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf
+    restart: unless-stopped
+
+  publisher:
+    image: nginx:alpine
+    container_name: mqtt_publisher
+    ports:
+      - "8080:80"
+    volumes:
+      - ../publisher:/usr/share/nginx/html
+    restart: unless-stopped
+
+  subscriber:
+    image: nginx:alpine
+    container_name: mqtt_subscriber
+    ports:
+      - "8081:80"
+    volumes:
+      - ../subscriber:/usr/share/nginx/html
+    restart: unless-stopped
+
+  monitor:
+    image: nginx:alpine
+    container_name: mqtt_monitor
+    ports:
+      - "8082:80"
+    volumes:
+      - ../monitor:/usr/share/nginx/html
+    restart: unless-stopped

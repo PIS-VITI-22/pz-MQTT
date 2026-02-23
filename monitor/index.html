@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Monitor</title>
+  <style>
+    body { font-family: sans-serif; max-width: 400px; margin: 60px auto; padding: 0 20px; }
+    button { padding: 6px 12px; margin-top: 8px; }
+    #log { margin-top: 20px; font-size: 13px; color: #555; }
+  </style>
+</head>
+<body>
+  <h2>Monitor</h2>
+  <p id="status">Підключення...</p>
+  <p id="counter">Повідомлень: 0</p>
+  <button onclick="clearLog()">Очистити</button>
+  <div id="log"></div>
+
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+  <script>
+    const client = mqtt.connect('ws://localhost:9001');
+    let count = 0;
+
+    client.on('connect', () => {
+      document.getElementById('status').textContent = ' Підключено — слухаю всі топіки';
+      client.subscribe('#');
+    });
+
+    client.on('error', () => document.getElementById('status').textContent = ' Помилка');
+
+    client.on('message', (topic, message) => {
+      count++;
+      document.getElementById('counter').textContent = `Повідомлень: ${count}`;
+      document.getElementById('log').innerHTML = `<p>[${topic}] ${message.toString()}</p>` + document.getElementById('log').innerHTML;
+    });
+
+    function clearLog() {
+      document.getElementById('log').innerHTML = '';
+      count = 0;
+      document.getElementById('counter').textContent = 'Повідомлень: 0';
+    }
+  </script>
+</body>
+</html>
