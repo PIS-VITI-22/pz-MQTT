@@ -1,0 +1,31 @@
+services:
+  web3:
+    image: eclipse-mosquitto:2
+    ports: ["1883:1883"]
+    volumes: ["./mosquitto.conf:/mosquitto/config/mosquitto.conf"]
+
+  web1:  # Publisher
+    build: .
+    environment:
+      - NODE_NAME=Publisher
+      - MQTT_BROKER=web3
+    command: python publisher.py
+    ports: ["8081:5000"]
+    depends_on: [web3]
+
+  web2:  # Subscriber  
+    build: .
+    environment:
+      - NODE_NAME=Subscriber
+      - MQTT_BROKER=web3
+    command: python subscriber.py
+    ports: ["8082:5000"]
+    depends_on: [web3]
+
+  postman:  # Dashboard
+    build: .
+    environment:
+      - MQTT_BROKER=web3
+    command: python dashboard.py
+    ports: ["8083:5000"]
+    depends_on: [web3]
