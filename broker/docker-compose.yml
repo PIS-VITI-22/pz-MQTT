@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+
+  mosquitto:
+    image: eclipse-mosquitto:2.0
+    container_name: mqtt-broker
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    volumes:
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf
+      - mosquitto_data:/mosquitto/data
+      - mosquitto_logs:/mosquitto/log
+    restart: unless-stopped
+
+  emqx:
+    image: emqx:5.0
+    container_name: emqx-broker
+    ports:
+      - "1884:1883"
+      - "8083:8083"
+      - "18083:18083"
+    restart: unless-stopped
+
+  hivemq:
+    image: hivemq/hivemq-ce:latest
+    container_name: hivemq-broker
+    ports:
+      - "1885:1883"
+      - "8000:8000"
+    restart: unless-stopped
+
+volumes:
+  mosquitto_data:
+  mosquitto_logs:
