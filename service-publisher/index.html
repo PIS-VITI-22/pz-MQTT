@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   
+    <button onclick="sendMsg('Кнопка натиснута!')">Надіслати сигнал</button>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/paho-mqtt/1.0.1/mqttws31.min.js"></script>
+    <script>
+        // Робимо клієнт глобальним для консолі
+        window.client = new Paho.MQTT.Client(window.location.hostname, 9001, "pub_" + Math.random());
+        
+        client.connect({onSuccess: () => console.log("✅ Підключено! Можна писати sendMsg('текст')")});
+
+        window.sendMsg = function(text) {
+            let message = new Paho.MQTT.Message(text);
+            message.destinationName = "test/topic";
+            client.send(message);
+            console.log("Надіслано: " + text);
+        }
+    </script>
+</body>
+</html>
