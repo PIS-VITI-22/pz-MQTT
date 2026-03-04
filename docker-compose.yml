@@ -1,0 +1,23 @@
+version: '3.8'
+services:
+  mqtt-broker:
+    image: eclipse-mosquitto:latest
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    volumes:
+      - ./broker/mosquitto.conf:/mosquitto/config/mosquitto.conf
+
+  publisher-web:
+    image: nginx:alpine
+    ports:
+      - "8081:80"
+    volumes:
+      - ./service-publisher/index.html:/usr/share/nginx/html/index.html
+
+  subscriber-web:
+    image: nginx:alpine
+    ports:
+      - "8082:80"
+    volumes:
+      - ./service-subscriber/index.html:/usr/share/nginx/html/index.html
