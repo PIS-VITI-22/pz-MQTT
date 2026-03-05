@@ -1,0 +1,41 @@
+services:
+  web3:
+    image: eclipse-mosquitto:latest
+    container_name: web3
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf
+
+  web1:
+    build: .
+    container_name: web1
+    environment:
+      - NODE_NAME=web1
+      - MQTT_BROKER=web3
+    ports:
+      - "8081:5000"
+    depends_on:
+      - web3
+
+  web2:
+    build: .
+    container_name: web2
+    environment:
+      - NODE_NAME=web2
+      - MQTT_BROKER=web3
+    ports:
+      - "8084:5000"
+    depends_on:
+      - web3
+
+  postman:
+    build: .
+    container_name: postman
+    command: python logger.py
+    environment:
+      - MQTT_BROKER=web3
+    ports:
+      - "8083:5000"
+    depends_on:
+      - web3
