@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+    <head>
+    <meta charset="UTF-8"> <title>MQTT Publisher</title>
+</head>
+<body>
+    <h1>Отримувач (Subscriber)</h1>
+    <div id="messages" style="border:1px solid #ccc; height:200px; overflow:auto; padding:10px;"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/paho-mqtt/1.0.1/mqttws31.min.js"></script>
+    <script>
+        const client = new Paho.MQTT.Client("localhost", 9001, "sub_client_" + Math.random());
+        client.onMessageArrived = (msg) => {
+            document.getElementById("messages").innerHTML += `<p><b>Отримано:</b> ${msg.payloadString}</p>`;
+        };
+        client.connect({onSuccess: () => {
+            console.log("Connected");
+            client.subscribe("NEW/lab");
+        }});
+    </script>
+</body>
+</html>

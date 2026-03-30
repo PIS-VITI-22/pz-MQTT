@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+    <head>
+    <meta charset="UTF-8"> <title>MQTT Publisher</title>
+</head>
+<body>
+    <h1>Відправник (Publisher)</h1>
+    <input type="text" id="msgInput" placeholder="Введіть текст...">
+    <button onclick="sendMsg()">Відправити в MQTT</button>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/paho-mqtt/1.0.1/mqttws31.min.js"></script>
+    <script>
+        const client = new Paho.MQTT.Client("localhost", 9001, "pub_client_" + Math.random());
+        client.connect({onSuccess: () => console.log("Ready to send")});
+
+        function sendMsg() {
+            const text = document.getElementById("msgInput").value;
+            const message = new Paho.MQTT.Message(text);
+            message.destinationName = "NEW/lab";
+            client.send(message);   
+        }
+    </script>
+</body>
+</html>
