@@ -1,0 +1,19 @@
+services:
+  mqtt-broker:
+    image: eclipse-mosquitto:latest
+    container_name: mosquitto_broker
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    volumes:
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf
+    restart: always
+
+  mqtt-web-ui:
+    image: nginx:alpine
+    container_name: mqtt_web_ui
+    ports:
+      - "8080:80"  # Тепер цей порт вільний
+    volumes:
+      - ./web_demo:/usr/share/nginx/html
+    restart: always
