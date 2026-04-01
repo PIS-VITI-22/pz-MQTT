@@ -1,0 +1,47 @@
+1775031264: mosquitto version 2.1.2 starting
+1775031264: Config loaded from /mosquitto/config/mosquitto.conf.
+1775031264: Bridge support available.
+1775031264: Persistence support available.
+1775031264: TLS support available.
+1775031264: TLS-PSK support available.
+1775031264: Websockets support available.
+1775031264: Opening ipv4 listen socket on port 1883.
+1775031264: Opening ipv6 listen socket on port 1883.
+1775031264: mosquitto version 2.1.2 running
+1775032419: New connection from 172.18.0.1:35036 on port 1883.
+1775032419: New client connected from 172.18.0.1:35036 as postman-mqtt-client-1775032419346 (p5, c1, k60).
+1775032552: Client postman-mqtt-client-1775032419346 [172.18.0.1:35036] disconnected: connection closed by client.
+1775032982: New connection from 172.18.0.1:50348 on port 1883.
+1775032982: New client connected from 172.18.0.1:50348 as postman-mqtt-client-1775032419346 (p5, c1, k60).
+1775033064: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1775033265: Client postman-mqtt-client-1775032419346 [172.18.0.1:50348] disconnected: connection closed by client.
+1775033482: New connection from 172.18.0.1:34694 on port 1883.
+1775033482: New client connected from 172.18.0.1:34694 as postman-mqtt-client-1775032419346 (p5, c1, k60).
+1775033626: Client postman-mqtt-client-1775032419346 [172.18.0.1:34694] disconnected: connection closed by client.
+1775033640: New connection from 172.18.0.1:51806 on port 1883.
+1775033640: New client connected from 172.18.0.1:51806 as postman-mqtt-client-1775032419346 (p5, c1, k60).
+1775033643: Client postman-mqtt-client-1775032419346 [172.18.0.1:51806] disconnected: connection closed by client.
+1775033801: New connection from 172.18.0.1:46772 on port 1883.
+1775033801: New client connected from 172.18.0.1:46772 as postman-mqtt-client-1775032419346 (p5, c1, k60).
+1775033812: Client postman-mqtt-client-1775032419346 [172.18.0.1:46772] disconnected: connection closed by client.
+1775033821: New connection from 172.18.0.1:33984 on port 1883.
+1775033821: New client connected from 172.18.0.1:33984 as postman-mqtt-client-1775032419346 (p5, c1, k60).
+1775033830: New connection from 172.18.0.1:40292 on port 1883.
+1775033830: New client connected from 172.18.0.1:40292 as postman-mqtt-client-1775033830225 (p5, c1, k60).
+1775033848: Client postman-mqtt-client-1775032419346 [172.18.0.1:33984] disconnected: connection closed by client.
+1775033852: Client postman-mqtt-client-1775033830225 [172.18.0.1:40292] disconnected: connection closed by client.
+1775033986: New connection from 172.18.0.1:56670 on port 1883.
+1775033986: New connection from 172.18.0.1:56680 on port 1883.
+1775033986: Protocol error from 172.18.0.1:56670: First packet not CONNECT (47).
+1775033986: Client 172.18.0.1 [172.18.0.1:56670] disconnected: protocol error.
+1775033987: Protocol error from 172.18.0.1:56680: First packet not CONNECT (47).
+1775033987: Client 172.18.0.1 [172.18.0.1:56680] disconnected: protocol error.
+1775033987: New connection from 172.18.0.1:56688 on port 1883.
+1775033987: Protocol error from 172.18.0.1:56688: First packet not CONNECT (47).
+1775033987: Client 172.18.0.1 [172.18.0.1:56688] disconnected: protocol error.
+1775033987: New connection from 172.18.0.1:56692 on port 1883.
+1775033987: Protocol error from 172.18.0.1:56692: First packet not CONNECT (47).
+1775033987: Client 172.18.0.1 [172.18.0.1:56692] disconnected: protocol error.
+1775034865: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1775035320: mosquitto version 2.1.2 terminating
+1775035320: Saving in-memory database to /mosquitto/data//mosquitto.db.
