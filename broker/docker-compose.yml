@@ -1,0 +1,46 @@
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: mqtt-broker
+    restart: unless-stopped
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf
+      - ./data:/mosquitto/data
+    networks:
+      - mqtt-net
+
+  message-service-1:
+    build: ../services/message-service-1
+    container_name: message-service-1
+    depends_on:
+      - mosquitto
+    ports:
+      - "5001:5001"
+    networks:
+      - mqtt-net
+
+  message-service-2:
+    build: ../services/message-service-2
+    container_name: message-service-2
+    depends_on:
+      - mosquitto
+    ports:
+      - "5002:5002"
+    networks:
+      - mqtt-net
+
+  collector-service:
+    build: ../services/collector-service
+    container_name: collector-service
+    depends_on:
+      - mosquitto
+    ports:
+      - "5000:5000"
+    networks:
+      - mqtt-net
+
+networks:
+  mqtt-net:
+    driver: bridge
