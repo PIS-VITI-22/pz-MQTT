@@ -1,0 +1,42 @@
+version: '3.9'
+
+services:
+  # Основний MQTT брокер
+  mqtt-server:
+    image: eclipse-mosquitto:latest
+    container_name: lab-mosquitto
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    volumes:
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf
+    networks:
+      - iot-net
+
+  # Візуальне програмування
+  logic-engine:
+    image: nodered/node-red:latest
+    container_name: lab-nodered
+    ports:
+      - "1880:1880"
+    volumes:
+      - ./node-red-data:/data
+    depends_on:
+      - mqtt-server
+    networks:
+      - iot-net
+
+  # Веб-інтерфейс (Nginx)
+  dashboard:
+    image: nginx:alpine
+    container_name: lab-web-ui
+    ports:
+      - "8080:80"
+    volumes:
+      - ../index.html:/usr/share/nginx/html/index.html:ro
+    networks:
+      - iot-net
+
+networks:
+  iot-net:
+    driver: bridge
