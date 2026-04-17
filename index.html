@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <title>MQTT Monitor | Student Lab</title>
+    <style>
+        :root { --bg: #1e1e2e; --text: #cdd6f4; --accent: #89b4fa; }
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background: var(--bg); color: var(--text); padding: 30px; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .card { background: #313244; padding: 20px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+        input { width: 90%; padding: 10px; margin: 8px 0; border-radius: 6px; border: none; background: #45475a; color: white; }
+        button { padding: 10px 20px; border-radius: 6px; border: none; cursor: pointer; background: var(--accent); color: #111; font-weight: bold; transition: 0.3s; }
+        button:hover { opacity: 0.8; transform: translateY(-2px); }
+        #terminal { background: #181825; color: #a6e3a1; padding: 15px; height: 300px; overflow-y: auto; border-radius: 8px; font-family: 'Courier New', monospace; border: 1px solid #45475a; }
+        .status { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: gray; margin-right: 8px; }
+        .online { background: #a6e3a1; box-shadow: 0 0 10px #a6e3a1; }
+    </style>
+</head>
+<body>
+
+    <h2><span id="statusIndicator" class="status"></span> MQTT Контрольна Панель</h2>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Налаштування</h3>
+            <input type="text" id="brokerAddr" value="ws://localhost:9001" placeholder="Адреса брокера">
+            <input type="text" id="topicName" value="viti/lab/test" placeholder="Топік">
+            <input type="text" id="payload" value="Система готова" placeholder="Повідомлення">
+            <div style="margin-top: 15px;">
+                <button onclick="App.toggleConnect()">Увімкнути/Вимкнути</button>
+                <button onclick="App.send()">Надіслати</button>
+                <button onclick="App.listen()">Слухати</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Лог подій</h3>
+            <div id="terminal">Очікування підключення...</div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+    <script>
+        const App = {
+            client: null,
+            
+            writeLog(msg) {
+                const term = document.getElementById("terminal");
+                const time = new Date().toLocaleTimeString();
+                term.innerHTML += `<div><small>[${time}]</small> ${msg}</div>`;
+                term.scrollTop = term.scrollHeight;
+            },
+
+            toggleConnect() {
+                if (this.client && this.client.connected) {
+                    this.client.end();
+                    return;
+                }
+
+                const url = document.getElementById("brokerAddr").value;
+                this.writeLog(`Спроба зв'язку з ${url}...`);
+
+                this.client = mqtt.connect(url, { 
+                    clientId: 'user_' + Math.random().toString(16).slice(2, 8),
+                    clean: true 
+                });
+
+                this.client.on("connect", () => {
+                    this.writeLog("З'єднання встановлено успішно!");
+                    document.getElementById("statusIndicator").className = "status online";
+                });
+
+                this.client.on("message", (t, m) => {
+                    this.writeLog(`<b>Дані з [${t}]:</b> ${m.toString()}`);
+                });
+
+                this.client.on("close", () => {
+                    this.writeLog("З'єднання розірвано.");
+                    document.getElementById("statusIndicator").className = "status";
+                });
+            },
+
+            send() {
+                if (!this.client?.connected) return alert("Спочатку підключіться!");
+                const t = document.getElementById("topicName").value;
+                const m = document.getElementById("payload").value;
+                this.client.publish(t, m);
+                this.writeLog(`Відправлено в ${t}`);
+            },
+
+            listen() {
+                if (!this.client?.connected) return alert("Немає зв'язку!");
+                const t = document.getElementById("topicName").value;
+                this.client.subscribe(t);
+                this.writeLog(`Підписка на топік: ${t}`);
+            }
+        };
+    </script>
+</body>
+</html>
