@@ -1,0 +1,354 @@
+1778089180: mosquitto version 2.0.22 starting
+1778089180: Config loaded from /mosquitto/config/mosquitto.conf.
+1778089180: Opening ipv4 listen socket on port 1883.
+1778089180: Opening ipv6 listen socket on port 1883.
+1778089180: Opening websockets listen socket on port 9001.
+1778089180: mosquitto version 2.0.22 running
+1778089193: New connection from ::1:34354 on port 1883.
+1778089193: New client connected from ::1:34354 as auto-50758BD2-D834-FC09-07BB-B6F5A1F08170 (p2, c1, k60).
+1778089193: No will message specified.
+1778089193: Sending CONNACK to auto-50758BD2-D834-FC09-07BB-B6F5A1F08170 (0, 0)
+1778089193: Received SUBSCRIBE from auto-50758BD2-D834-FC09-07BB-B6F5A1F08170
+1778089193: 	test/topic (QoS 0)
+1778089193: auto-50758BD2-D834-FC09-07BB-B6F5A1F08170 0 test/topic
+1778089193: Sending SUBACK to auto-50758BD2-D834-FC09-07BB-B6F5A1F08170
+1778089253: Received PINGREQ from auto-50758BD2-D834-FC09-07BB-B6F5A1F08170
+1778089253: Sending PINGRESP to auto-50758BD2-D834-FC09-07BB-B6F5A1F08170
+1778089310: New connection from ::1:52140 on port 1883.
+1778089310: New client connected from ::1:52140 as auto-91E9844C-2ADD-D03C-2D8E-07A8F42BC73E (p2, c1, k60).
+1778089310: No will message specified.
+1778089310: Sending CONNACK to auto-91E9844C-2ADD-D03C-2D8E-07A8F42BC73E (0, 0)
+1778089310: Received SUBSCRIBE from auto-91E9844C-2ADD-D03C-2D8E-07A8F42BC73E
+1778089310: 	test/topic (QoS 0)
+1778089310: auto-91E9844C-2ADD-D03C-2D8E-07A8F42BC73E 0 test/topic
+1778089310: Sending SUBACK to auto-91E9844C-2ADD-D03C-2D8E-07A8F42BC73E
+1778089314: Received PINGREQ from auto-50758BD2-D834-FC09-07BB-B6F5A1F08170
+1778089314: Sending PINGRESP to auto-50758BD2-D834-FC09-07BB-B6F5A1F08170
+1778089355: New connection from ::1:38194 on port 1883.
+1778089355: New client connected from ::1:38194 as auto-7788F5F0-B169-4AF8-52D0-B35473613E94 (p2, c1, k60).
+1778089355: No will message specified.
+1778089355: Sending CONNACK to auto-7788F5F0-B169-4AF8-52D0-B35473613E94 (0, 0)
+1778089355: Received SUBSCRIBE from auto-7788F5F0-B169-4AF8-52D0-B35473613E94
+1778089355: 	test/topic (QoS 0)
+1778089355: auto-7788F5F0-B169-4AF8-52D0-B35473613E94 0 test/topic
+1778089355: Sending SUBACK to auto-7788F5F0-B169-4AF8-52D0-B35473613E94
+1778089356: New connection from ::1:38200 on port 1883.
+1778089356: New client connected from ::1:38200 as auto-D65E23B2-FAD6-760A-783C-AD81744192F5 (p2, c1, k60).
+1778089356: No will message specified.
+1778089356: Sending CONNACK to auto-D65E23B2-FAD6-760A-783C-AD81744192F5 (0, 0)
+1778089356: Received PUBLISH from auto-D65E23B2-FAD6-760A-783C-AD81744192F5 (d0, q0, r0, m0, 'test/topic', ... (9 bytes))
+1778089356: Sending PUBLISH to auto-50758BD2-D834-FC09-07BB-B6F5A1F08170 (d0, q0, r0, m0, 'test/topic', ... (9 bytes))
+1778089356: Sending PUBLISH to auto-91E9844C-2ADD-D03C-2D8E-07A8F42BC73E (d0, q0, r0, m0, 'test/topic', ... (9 bytes))
+1778089356: Sending PUBLISH to auto-7788F5F0-B169-4AF8-52D0-B35473613E94 (d0, q0, r0, m0, 'test/topic', ... (9 bytes))
+1778089356: Received DISCONNECT from auto-D65E23B2-FAD6-760A-783C-AD81744192F5
+1778089356: Client auto-D65E23B2-FAD6-760A-783C-AD81744192F5 disconnected.
+1778089356: Received DISCONNECT from auto-50758BD2-D834-FC09-07BB-B6F5A1F08170
+1778089356: Client auto-50758BD2-D834-FC09-07BB-B6F5A1F08170 disconnected.
+1778089356: Received DISCONNECT from auto-91E9844C-2ADD-D03C-2D8E-07A8F42BC73E
+1778089356: Client auto-91E9844C-2ADD-D03C-2D8E-07A8F42BC73E disconnected.
+1778089356: Received DISCONNECT from auto-7788F5F0-B169-4AF8-52D0-B35473613E94
+1778089356: Client auto-7788F5F0-B169-4AF8-52D0-B35473613E94 disconnected.
+1778089820: New connection from 192.168.65.1:28135 on port 1883.
+1778089820: Client <unknown> disconnected due to protocol error.
+1778089825: New connection from 192.168.65.1:38317 on port 1883.
+1778089825: New client connected from 192.168.65.1:38317 as postman-mqtt-client-1778089819923 (p5, c0, k60).
+1778089825: No will message specified.
+1778089825: Sending CONNACK to postman-mqtt-client-1778089819923 (0, 0)
+1778089878: Received PUBLISH from postman-mqtt-client-1778089819923 (d0, q0, r0, m0, 'sensors', ... (0 bytes))
+1778089880: Received PUBLISH from postman-mqtt-client-1778089819923 (d0, q0, r0, m0, 'sensors', ... (5 bytes))
+1778089881: Received PUBLISH from postman-mqtt-client-1778089819923 (d0, q0, r0, m0, 'sensors', ... (5 bytes))
+1778089930: Received PUBLISH from postman-mqtt-client-1778089819923 (d0, q0, r0, m0, 'sensors', ... (5 bytes))
+1778089959: Received SUBSCRIBE from postman-mqtt-client-1778089819923
+1778089959: 	test (QoS 0)
+1778089959: postman-mqtt-client-1778089819923 0 test
+1778089959: Sending SUBACK to postman-mqtt-client-1778089819923
+1778089977: Received PUBLISH from postman-mqtt-client-1778089819923 (d0, q0, r0, m0, 'test', ... (5 bytes))
+1778089977: Sending PUBLISH to postman-mqtt-client-1778089819923 (d0, q0, r0, m0, 'test', ... (5 bytes))
+1778089988: Received PUBLISH from postman-mqtt-client-1778089819923 (d0, q0, r0, m0, 'test', ... (19 bytes))
+1778089988: Sending PUBLISH to postman-mqtt-client-1778089819923 (d0, q0, r0, m0, 'test', ... (19 bytes))
+1778090009: Received DISCONNECT from postman-mqtt-client-1778089819923
+1778090009: Client postman-mqtt-client-1778089819923 disconnected.
+1778090015: New connection from 192.168.65.1:26395 on port 1883.
+1778090015: New client connected from 192.168.65.1:26395 as postman-mqtt-client-1778089819923 (p5, c0, k60).
+1778090015: No will message specified.
+1778090015: Sending CONNACK to postman-mqtt-client-1778089819923 (0, 0)
+1778090015: Received SUBSCRIBE from postman-mqtt-client-1778089819923
+1778090015: 	test (QoS 0)
+1778090015: postman-mqtt-client-1778089819923 0 test
+1778090015: Sending SUBACK to postman-mqtt-client-1778089819923
+1778090020: Received PUBLISH from postman-mqtt-client-1778089819923 (d0, q0, r0, m0, 'test', ... (19 bytes))
+1778090020: Sending PUBLISH to postman-mqtt-client-1778089819923 (d0, q0, r0, m0, 'test', ... (19 bytes))
+1778090066: New connection from ::1:48810 on port 1883.
+1778090066: New client connected from ::1:48810 as auto-E0ED4AE1-4359-BACD-4E74-BDA0A03A3769 (p2, c1, k60).
+1778090066: No will message specified.
+1778090066: Sending CONNACK to auto-E0ED4AE1-4359-BACD-4E74-BDA0A03A3769 (0, 0)
+1778090066: Received PUBLISH from auto-E0ED4AE1-4359-BACD-4E74-BDA0A03A3769 (d0, q0, r0, m0, 'test/qos', ... (12 bytes))
+1778090066: Received DISCONNECT from auto-E0ED4AE1-4359-BACD-4E74-BDA0A03A3769
+1778090066: Client auto-E0ED4AE1-4359-BACD-4E74-BDA0A03A3769 disconnected.
+1778090080: Received PINGREQ from postman-mqtt-client-1778089819923
+1778090080: Sending PINGRESP to postman-mqtt-client-1778089819923
+1778090090: Received SUBSCRIBE from postman-mqtt-client-1778089819923
+1778090090: 	test/qos (QoS 0)
+1778090090: postman-mqtt-client-1778089819923 0 test/qos
+1778090090: Sending SUBACK to postman-mqtt-client-1778089819923
+1778090100: New connection from ::1:45878 on port 1883.
+1778090100: New client connected from ::1:45878 as auto-1673A9A7-10C0-C908-7190-61C6CC8477DB (p2, c1, k60).
+1778090100: No will message specified.
+1778090100: Sending CONNACK to auto-1673A9A7-10C0-C908-7190-61C6CC8477DB (0, 0)
+1778090100: Received PUBLISH from auto-1673A9A7-10C0-C908-7190-61C6CC8477DB (d0, q0, r0, m0, 'test/qos', ... (12 bytes))
+1778090100: Sending PUBLISH to postman-mqtt-client-1778089819923 (d0, q0, r0, m0, 'test/qos', ... (12 bytes))
+1778090100: Received DISCONNECT from auto-1673A9A7-10C0-C908-7190-61C6CC8477DB
+1778090100: Client auto-1673A9A7-10C0-C908-7190-61C6CC8477DB disconnected.
+1778090124: Received DISCONNECT from postman-mqtt-client-1778089819923
+1778090124: Client postman-mqtt-client-1778089819923 disconnected.
+1778090127: New connection from 192.168.65.1:19135 on port 1883.
+1778090127: New client connected from 192.168.65.1:19135 as postman-mqtt-client-1778089819923 (p5, c0, k60).
+1778090127: No will message specified.
+1778090127: Sending CONNACK to postman-mqtt-client-1778089819923 (0, 0)
+1778090127: Received SUBSCRIBE from postman-mqtt-client-1778089819923
+1778090127: 	test (QoS 0)
+1778090127: postman-mqtt-client-1778089819923 0 test
+1778090127: Sending SUBACK to postman-mqtt-client-1778089819923
+1778090127: Received SUBSCRIBE from postman-mqtt-client-1778089819923
+1778090127: 	test/qos (QoS 0)
+1778090127: postman-mqtt-client-1778089819923 0 test/qos
+1778090127: Sending SUBACK to postman-mqtt-client-1778089819923
+1778090133: New connection from ::1:41192 on port 1883.
+1778090133: New client connected from ::1:41192 as auto-BCBB81F9-7FDD-DCBC-3E61-CB729F633F2F (p2, c1, k60).
+1778090133: No will message specified.
+1778090133: Sending CONNACK to auto-BCBB81F9-7FDD-DCBC-3E61-CB729F633F2F (0, 0)
+1778090133: Received PUBLISH from auto-BCBB81F9-7FDD-DCBC-3E61-CB729F633F2F (d0, q0, r0, m0, 'test/qos', ... (12 bytes))
+1778090133: Sending PUBLISH to postman-mqtt-client-1778089819923 (d0, q0, r0, m0, 'test/qos', ... (12 bytes))
+1778090133: Received DISCONNECT from auto-BCBB81F9-7FDD-DCBC-3E61-CB729F633F2F
+1778090133: Client auto-BCBB81F9-7FDD-DCBC-3E61-CB729F633F2F disconnected.
+1778090133: New connection from ::1:41204 on port 1883.
+1778090133: New client connected from ::1:41204 as auto-45308500-D915-9A95-B8D4-5CF71272159E (p2, c1, k60).
+1778090133: No will message specified.
+1778090133: Sending CONNACK to auto-45308500-D915-9A95-B8D4-5CF71272159E (0, 0)
+1778090133: Received PUBLISH from auto-45308500-D915-9A95-B8D4-5CF71272159E (d0, q1, r0, m1, 'test/qos', ... (12 bytes))
+1778090133: Sending PUBLISH to postman-mqtt-client-1778089819923 (d0, q0, r0, m0, 'test/qos', ... (12 bytes))
+1778090133: Sending PUBACK to auto-45308500-D915-9A95-B8D4-5CF71272159E (m1, rc0)
+1778090133: Received DISCONNECT from auto-45308500-D915-9A95-B8D4-5CF71272159E
+1778090133: Client auto-45308500-D915-9A95-B8D4-5CF71272159E disconnected.
+1778090133: New connection from ::1:41210 on port 1883.
+1778090133: New client connected from ::1:41210 as auto-D7807486-15FA-6E60-4EF6-535A134A36C0 (p2, c1, k60).
+1778090133: No will message specified.
+1778090133: Sending CONNACK to auto-D7807486-15FA-6E60-4EF6-535A134A36C0 (0, 0)
+1778090133: Received PUBLISH from auto-D7807486-15FA-6E60-4EF6-535A134A36C0 (d0, q2, r0, m1, 'test/qos', ... (12 bytes))
+1778090133: Sending PUBREC to auto-D7807486-15FA-6E60-4EF6-535A134A36C0 (m1, rc0)
+1778090133: Received PUBREL from auto-D7807486-15FA-6E60-4EF6-535A134A36C0 (Mid: 1)
+1778090133: Sending PUBLISH to postman-mqtt-client-1778089819923 (d0, q0, r0, m0, 'test/qos', ... (12 bytes))
+1778090133: Sending PUBCOMP to auto-D7807486-15FA-6E60-4EF6-535A134A36C0 (m1)
+1778090133: Received DISCONNECT from auto-D7807486-15FA-6E60-4EF6-535A134A36C0
+1778090133: Client auto-D7807486-15FA-6E60-4EF6-535A134A36C0 disconnected.
+1778090139: Received PUBLISH from postman-mqtt-client-1778089819923 (d0, q0, r0, m0, 'test', ... (19 bytes))
+1778090139: Sending PUBLISH to postman-mqtt-client-1778089819923 (d0, q0, r0, m0, 'test', ... (19 bytes))
+1778090199: Received PINGREQ from postman-mqtt-client-1778089819923
+1778090199: Sending PINGRESP to postman-mqtt-client-1778089819923
+1778090212: Received SUBSCRIBE from postman-mqtt-client-1778089819923
+1778090212: 	sensors/# (QoS 0)
+1778090212: postman-mqtt-client-1778089819923 0 sensors/#
+1778090212: Sending SUBACK to postman-mqtt-client-1778089819923
+1778090220: New connection from ::1:52302 on port 1883.
+1778090220: New client connected from ::1:52302 as auto-2E36B4E9-2475-3E39-154B-A361A8D0D976 (p2, c1, k60).
+1778090220: No will message specified.
+1778090220: Sending CONNACK to auto-2E36B4E9-2475-3E39-154B-A361A8D0D976 (0, 0)
+1778090220: Received PUBLISH from auto-2E36B4E9-2475-3E39-154B-A361A8D0D976 (d0, q0, r0, m0, 'sensors/room1/temperature', ... (4 bytes))
+1778090220: Sending PUBLISH to postman-mqtt-client-1778089819923 (d0, q0, r0, m0, 'sensors/room1/temperature', ... (4 bytes))
+1778090220: Received DISCONNECT from auto-2E36B4E9-2475-3E39-154B-A361A8D0D976
+1778090220: Client auto-2E36B4E9-2475-3E39-154B-A361A8D0D976 disconnected.
+1778090220: New connection from ::1:52312 on port 1883.
+1778090220: New client connected from ::1:52312 as auto-7F98926E-450D-0ACC-E327-F8C48C6CFE7A (p2, c1, k60).
+1778090220: No will message specified.
+1778090220: Sending CONNACK to auto-7F98926E-450D-0ACC-E327-F8C48C6CFE7A (0, 0)
+1778090220: Received PUBLISH from auto-7F98926E-450D-0ACC-E327-F8C48C6CFE7A (d0, q0, r0, m0, 'sensors/room2/humidity', ... (2 bytes))
+1778090220: Sending PUBLISH to postman-mqtt-client-1778089819923 (d0, q0, r0, m0, 'sensors/room2/humidity', ... (2 bytes))
+1778090220: Received DISCONNECT from auto-7F98926E-450D-0ACC-E327-F8C48C6CFE7A
+1778090220: Client auto-7F98926E-450D-0ACC-E327-F8C48C6CFE7A disconnected.
+1778090220: New connection from ::1:52316 on port 1883.
+1778090220: New client connected from ::1:52316 as auto-B7129DA9-EFF1-63FC-18C7-D51F44D0927E (p2, c1, k60).
+1778090220: No will message specified.
+1778090220: Sending CONNACK to auto-B7129DA9-EFF1-63FC-18C7-D51F44D0927E (0, 0)
+1778090220: Received PUBLISH from auto-B7129DA9-EFF1-63FC-18C7-D51F44D0927E (d0, q0, r0, m0, 'sensors/hall/motion', ... (8 bytes))
+1778090220: Sending PUBLISH to postman-mqtt-client-1778089819923 (d0, q0, r0, m0, 'sensors/hall/motion', ... (8 bytes))
+1778090220: Received DISCONNECT from auto-B7129DA9-EFF1-63FC-18C7-D51F44D0927E
+1778090220: Client auto-B7129DA9-EFF1-63FC-18C7-D51F44D0927E disconnected.
+1778090272: Received PINGREQ from postman-mqtt-client-1778089819923
+1778090272: Sending PINGRESP to postman-mqtt-client-1778089819923
+1778090291: Received UNSUBSCRIBE from postman-mqtt-client-1778089819923
+1778090291: 	test/qos
+1778090291: postman-mqtt-client-1778089819923 test/qos
+1778090291: Sending UNSUBACK to postman-mqtt-client-1778089819923
+1778090293: Received SUBSCRIBE from postman-mqtt-client-1778089819923
+1778090293: 	test/qos (QoS 1)
+1778090293: postman-mqtt-client-1778089819923 1 test/qos
+1778090293: Sending SUBACK to postman-mqtt-client-1778089819923
+1778090302: New connection from ::1:36354 on port 1883.
+1778090302: New client connected from ::1:36354 as auto-D9EAB973-1D83-A1CD-0DA8-A59AABC1BA38 (p2, c1, k60).
+1778090302: No will message specified.
+1778090302: Sending CONNACK to auto-D9EAB973-1D83-A1CD-0DA8-A59AABC1BA38 (0, 0)
+1778090302: Received PUBLISH from auto-D9EAB973-1D83-A1CD-0DA8-A59AABC1BA38 (d0, q0, r0, m0, 'test/qos', ... (12 bytes))
+1778090302: Sending PUBLISH to postman-mqtt-client-1778089819923 (d0, q0, r0, m0, 'test/qos', ... (12 bytes))
+1778090302: Received DISCONNECT from auto-D9EAB973-1D83-A1CD-0DA8-A59AABC1BA38
+1778090302: Client auto-D9EAB973-1D83-A1CD-0DA8-A59AABC1BA38 disconnected.
+1778090303: New connection from ::1:36368 on port 1883.
+1778090303: New client connected from ::1:36368 as auto-DBCD2F1D-316C-76B3-CF83-36A58F0360B1 (p2, c1, k60).
+1778090303: No will message specified.
+1778090303: Sending CONNACK to auto-DBCD2F1D-316C-76B3-CF83-36A58F0360B1 (0, 0)
+1778090303: Received PUBLISH from auto-DBCD2F1D-316C-76B3-CF83-36A58F0360B1 (d0, q1, r0, m1, 'test/qos', ... (12 bytes))
+1778090303: Sending PUBLISH to postman-mqtt-client-1778089819923 (d0, q1, r0, m1, 'test/qos', ... (12 bytes))
+1778090303: Sending PUBACK to auto-DBCD2F1D-316C-76B3-CF83-36A58F0360B1 (m1, rc0)
+1778090303: Received DISCONNECT from auto-DBCD2F1D-316C-76B3-CF83-36A58F0360B1
+1778090303: Client auto-DBCD2F1D-316C-76B3-CF83-36A58F0360B1 disconnected.
+1778090303: Received PUBACK from postman-mqtt-client-1778089819923 (Mid: 1, RC:0)
+1778090303: New connection from ::1:36384 on port 1883.
+1778090303: New client connected from ::1:36384 as auto-AB4D6A39-4AEF-AF2E-75E1-DC540BA020B2 (p2, c1, k60).
+1778090303: No will message specified.
+1778090303: Sending CONNACK to auto-AB4D6A39-4AEF-AF2E-75E1-DC540BA020B2 (0, 0)
+1778090303: Received PUBLISH from auto-AB4D6A39-4AEF-AF2E-75E1-DC540BA020B2 (d0, q2, r0, m1, 'test/qos', ... (12 bytes))
+1778090303: Sending PUBREC to auto-AB4D6A39-4AEF-AF2E-75E1-DC540BA020B2 (m1, rc0)
+1778090303: Received PUBREL from auto-AB4D6A39-4AEF-AF2E-75E1-DC540BA020B2 (Mid: 1)
+1778090303: Sending PUBLISH to postman-mqtt-client-1778089819923 (d0, q1, r0, m2, 'test/qos', ... (12 bytes))
+1778090303: Sending PUBCOMP to auto-AB4D6A39-4AEF-AF2E-75E1-DC540BA020B2 (m1)
+1778090303: Received DISCONNECT from auto-AB4D6A39-4AEF-AF2E-75E1-DC540BA020B2
+1778090303: Client auto-AB4D6A39-4AEF-AF2E-75E1-DC540BA020B2 disconnected.
+1778090303: Received PUBACK from postman-mqtt-client-1778089819923 (Mid: 2, RC:0)
+1778090320: Received DISCONNECT from postman-mqtt-client-1778089819923
+1778090320: Client postman-mqtt-client-1778089819923 disconnected.
+1778090321: New connection from 192.168.65.1:57232 on port 1883.
+1778090321: New client connected from 192.168.65.1:57232 as postman-mqtt-client-1778089819923 (p5, c0, k60).
+1778090321: No will message specified.
+1778090321: Sending CONNACK to postman-mqtt-client-1778089819923 (0, 0)
+1778090321: Received SUBSCRIBE from postman-mqtt-client-1778089819923
+1778090321: 	test (QoS 0)
+1778090321: postman-mqtt-client-1778089819923 0 test
+1778090321: Sending SUBACK to postman-mqtt-client-1778089819923
+1778090321: Received SUBSCRIBE from postman-mqtt-client-1778089819923
+1778090321: 	test/qos (QoS 1)
+1778090321: postman-mqtt-client-1778089819923 1 test/qos
+1778090321: Sending SUBACK to postman-mqtt-client-1778089819923
+1778090321: Received SUBSCRIBE from postman-mqtt-client-1778089819923
+1778090321: 	sensors/# (QoS 0)
+1778090321: postman-mqtt-client-1778089819923 0 sensors/#
+1778090321: Sending SUBACK to postman-mqtt-client-1778089819923
+1778090327: New connection from ::1:36118 on port 1883.
+1778090327: New client connected from ::1:36118 as auto-CDB496B0-FF42-BE41-FE13-90F65CBB56BE (p2, c1, k60).
+1778090327: No will message specified.
+1778090327: Sending CONNACK to auto-CDB496B0-FF42-BE41-FE13-90F65CBB56BE (0, 0)
+1778090327: Received PUBLISH from auto-CDB496B0-FF42-BE41-FE13-90F65CBB56BE (d0, q0, r0, m0, 'test/qos', ... (12 bytes))
+1778090327: Sending PUBLISH to postman-mqtt-client-1778089819923 (d0, q0, r0, m0, 'test/qos', ... (12 bytes))
+1778090327: Received DISCONNECT from auto-CDB496B0-FF42-BE41-FE13-90F65CBB56BE
+1778090327: Client auto-CDB496B0-FF42-BE41-FE13-90F65CBB56BE disconnected.
+1778090327: New connection from ::1:36132 on port 1883.
+1778090327: New client connected from ::1:36132 as auto-CB3E953B-B969-7CA0-CF95-537A2D4B0303 (p2, c1, k60).
+1778090327: No will message specified.
+1778090327: Sending CONNACK to auto-CB3E953B-B969-7CA0-CF95-537A2D4B0303 (0, 0)
+1778090327: Received PUBLISH from auto-CB3E953B-B969-7CA0-CF95-537A2D4B0303 (d0, q1, r0, m1, 'test/qos', ... (12 bytes))
+1778090327: Sending PUBLISH to postman-mqtt-client-1778089819923 (d0, q1, r0, m1, 'test/qos', ... (12 bytes))
+1778090327: Sending PUBACK to auto-CB3E953B-B969-7CA0-CF95-537A2D4B0303 (m1, rc0)
+1778090327: Received DISCONNECT from auto-CB3E953B-B969-7CA0-CF95-537A2D4B0303
+1778090327: Client auto-CB3E953B-B969-7CA0-CF95-537A2D4B0303 disconnected.
+1778090327: Received PUBACK from postman-mqtt-client-1778089819923 (Mid: 1, RC:0)
+1778090327: New connection from ::1:36138 on port 1883.
+1778090327: New client connected from ::1:36138 as auto-A9153957-ED5C-FF70-3259-B6C24ADD230A (p2, c1, k60).
+1778090327: No will message specified.
+1778090327: Sending CONNACK to auto-A9153957-ED5C-FF70-3259-B6C24ADD230A (0, 0)
+1778090327: Received PUBLISH from auto-A9153957-ED5C-FF70-3259-B6C24ADD230A (d0, q2, r0, m1, 'test/qos', ... (12 bytes))
+1778090327: Sending PUBREC to auto-A9153957-ED5C-FF70-3259-B6C24ADD230A (m1, rc0)
+1778090327: Received PUBREL from auto-A9153957-ED5C-FF70-3259-B6C24ADD230A (Mid: 1)
+1778090327: Sending PUBLISH to postman-mqtt-client-1778089819923 (d0, q1, r0, m2, 'test/qos', ... (12 bytes))
+1778090327: Sending PUBCOMP to auto-A9153957-ED5C-FF70-3259-B6C24ADD230A (m1)
+1778090327: Received DISCONNECT from auto-A9153957-ED5C-FF70-3259-B6C24ADD230A
+1778090327: Client auto-A9153957-ED5C-FF70-3259-B6C24ADD230A disconnected.
+1778090327: Received PUBACK from postman-mqtt-client-1778089819923 (Mid: 2, RC:0)
+1778090387: Received PINGREQ from postman-mqtt-client-1778089819923
+1778090387: Sending PINGRESP to postman-mqtt-client-1778089819923
+1778090389: New connection from ::1:51498 on port 1883.
+1778090389: New client connected from ::1:51498 as auto-85CD8A32-F63E-0A08-735F-4756E2764BFE (p2, c1, k60).
+1778090389: No will message specified.
+1778090389: Sending CONNACK to auto-85CD8A32-F63E-0A08-735F-4756E2764BFE (0, 0)
+1778090389: Received PUBLISH from auto-85CD8A32-F63E-0A08-735F-4756E2764BFE (d0, q0, r0, m0, 'test/qos', ... (12 bytes))
+1778090389: Sending PUBLISH to postman-mqtt-client-1778089819923 (d0, q0, r0, m0, 'test/qos', ... (12 bytes))
+1778090389: Received DISCONNECT from auto-85CD8A32-F63E-0A08-735F-4756E2764BFE
+1778090389: Client auto-85CD8A32-F63E-0A08-735F-4756E2764BFE disconnected.
+1778090447: Received PINGREQ from postman-mqtt-client-1778089819923
+1778090447: Sending PINGRESP to postman-mqtt-client-1778089819923
+1778090497: New connection from ::1:50640 on port 1883.
+1778090497: New client connected from ::1:50640 as auto-65DFD510-75A7-6100-67F5-AFF06E4C3F86 (p2, c1, k60).
+1778090497: No will message specified.
+1778090497: Sending CONNACK to auto-65DFD510-75A7-6100-67F5-AFF06E4C3F86 (0, 0)
+1778090497: Received SUBSCRIBE from auto-65DFD510-75A7-6100-67F5-AFF06E4C3F86
+1778090497: 	test/lab (QoS 0)
+1778090497: auto-65DFD510-75A7-6100-67F5-AFF06E4C3F86 0 test/lab
+1778090497: Sending SUBACK to auto-65DFD510-75A7-6100-67F5-AFF06E4C3F86
+1778090506: New connection from ::1:52320 on port 1883.
+1778090506: New client connected from ::1:52320 as auto-DF772C45-2DA9-0814-8C84-A74618035E3A (p2, c1, k60).
+1778090506: No will message specified.
+1778090506: Sending CONNACK to auto-DF772C45-2DA9-0814-8C84-A74618035E3A (0, 0)
+1778090506: Received PUBLISH from auto-DF772C45-2DA9-0814-8C84-A74618035E3A (d0, q0, r0, m0, 'test/lab', ... (19 bytes))
+1778090506: Sending PUBLISH to auto-65DFD510-75A7-6100-67F5-AFF06E4C3F86 (d0, q0, r0, m0, 'test/lab', ... (19 bytes))
+1778090506: Received DISCONNECT from auto-DF772C45-2DA9-0814-8C84-A74618035E3A
+1778090506: Client auto-DF772C45-2DA9-0814-8C84-A74618035E3A disconnected.
+1778090507: Received PINGREQ from postman-mqtt-client-1778089819923
+1778090507: Sending PINGRESP to postman-mqtt-client-1778089819923
+1778090557: Received PINGREQ from auto-65DFD510-75A7-6100-67F5-AFF06E4C3F86
+1778090557: Sending PINGRESP to auto-65DFD510-75A7-6100-67F5-AFF06E4C3F86
+1778090558: Received UNSUBSCRIBE from postman-mqtt-client-1778089819923
+1778090558: 	test
+1778090558: postman-mqtt-client-1778089819923 test
+1778090558: Sending UNSUBACK to postman-mqtt-client-1778089819923
+1778090565: Received SUBSCRIBE from postman-mqtt-client-1778089819923
+1778090565: 	test/lab (QoS 0)
+1778090565: postman-mqtt-client-1778089819923 0 test/lab
+1778090565: Sending SUBACK to postman-mqtt-client-1778089819923
+1778090566: Received SUBSCRIBE from postman-mqtt-client-1778089819923
+1778090566: 	test (QoS 0)
+1778090566: postman-mqtt-client-1778089819923 0 test
+1778090566: Sending SUBACK to postman-mqtt-client-1778089819923
+1778090569: Received DISCONNECT from postman-mqtt-client-1778089819923
+1778090569: Client postman-mqtt-client-1778089819923 disconnected.
+1778090570: New connection from 192.168.65.1:24406 on port 1883.
+1778090570: New client connected from 192.168.65.1:24406 as postman-mqtt-client-1778089819923 (p5, c0, k60).
+1778090570: No will message specified.
+1778090570: Sending CONNACK to postman-mqtt-client-1778089819923 (0, 0)
+1778090570: Received SUBSCRIBE from postman-mqtt-client-1778089819923
+1778090570: 	test (QoS 0)
+1778090570: postman-mqtt-client-1778089819923 0 test
+1778090570: Sending SUBACK to postman-mqtt-client-1778089819923
+1778090570: Received SUBSCRIBE from postman-mqtt-client-1778089819923
+1778090570: 	test/qos (QoS 1)
+1778090570: postman-mqtt-client-1778089819923 1 test/qos
+1778090570: Sending SUBACK to postman-mqtt-client-1778089819923
+1778090570: Received SUBSCRIBE from postman-mqtt-client-1778089819923
+1778090570: 	sensors/# (QoS 0)
+1778090570: postman-mqtt-client-1778089819923 0 sensors/#
+1778090570: Sending SUBACK to postman-mqtt-client-1778089819923
+1778090570: Received SUBSCRIBE from postman-mqtt-client-1778089819923
+1778090570: 	test/lab (QoS 0)
+1778090570: postman-mqtt-client-1778089819923 0 test/lab
+1778090570: Sending SUBACK to postman-mqtt-client-1778089819923
+1778090576: New connection from ::1:56054 on port 1883.
+1778090576: New client connected from ::1:56054 as auto-8C125EE2-CD61-E0CD-A6A6-5F495FE84077 (p2, c1, k60).
+1778090576: No will message specified.
+1778090576: Sending CONNACK to auto-8C125EE2-CD61-E0CD-A6A6-5F495FE84077 (0, 0)
+1778090576: Received PUBLISH from auto-8C125EE2-CD61-E0CD-A6A6-5F495FE84077 (d0, q0, r0, m0, 'test/lab', ... (19 bytes))
+1778090576: Sending PUBLISH to auto-65DFD510-75A7-6100-67F5-AFF06E4C3F86 (d0, q0, r0, m0, 'test/lab', ... (19 bytes))
+1778090576: Sending PUBLISH to postman-mqtt-client-1778089819923 (d0, q0, r0, m0, 'test/lab', ... (19 bytes))
+1778090576: Received DISCONNECT from auto-8C125EE2-CD61-E0CD-A6A6-5F495FE84077
+1778090576: Client auto-8C125EE2-CD61-E0CD-A6A6-5F495FE84077 disconnected.
+1778090617: Received PINGREQ from auto-65DFD510-75A7-6100-67F5-AFF06E4C3F86
+1778090617: Sending PINGRESP to auto-65DFD510-75A7-6100-67F5-AFF06E4C3F86
+1778090630: Received PINGREQ from postman-mqtt-client-1778089819923
+1778090630: Sending PINGRESP to postman-mqtt-client-1778089819923
+1778090677: Received PINGREQ from auto-65DFD510-75A7-6100-67F5-AFF06E4C3F86
+1778090677: Sending PINGRESP to auto-65DFD510-75A7-6100-67F5-AFF06E4C3F86
+1778090691: Received PINGREQ from postman-mqtt-client-1778089819923
+1778090691: Sending PINGRESP to postman-mqtt-client-1778089819923
+1778090738: Received PINGREQ from auto-65DFD510-75A7-6100-67F5-AFF06E4C3F86
+1778090738: Sending PINGRESP to auto-65DFD510-75A7-6100-67F5-AFF06E4C3F86
+1778090750: Received PINGREQ from postman-mqtt-client-1778089819923
+1778090750: Sending PINGRESP to postman-mqtt-client-1778089819923
+1778090797: Received PINGREQ from auto-65DFD510-75A7-6100-67F5-AFF06E4C3F86
+1778090797: Sending PINGRESP to auto-65DFD510-75A7-6100-67F5-AFF06E4C3F86
+1778090810: Received PINGREQ from postman-mqtt-client-1778089819923
+1778090810: Sending PINGRESP to postman-mqtt-client-1778089819923
