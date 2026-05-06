@@ -1,63 +1,61 @@
-# Practical lesson pz-MQTT  
-# Розгортання та налаштування MQTT-брокера  
-
-> У цьому занятті студенти отримують практичні навички роботи з MQTT-брокером.  
-> Мета — навчитися розгортати брокер,та обмін повідомленнями за допомогою публікації/підписки.
-
----
-
-## What need to do:
-* Розгорнути MQTT-брокер (Mosquitto / EMQX / HiveMQ)
-* Налаштувати базову конфігурацію сервісу  
-* Ознайомитись із принципами роботи MQTT-протоколу  
-* Виконати публікацію та підписку на MQTT-топіки через Postman або інший MQTT-клієнт  
-* Перевірити працездатність сервісу через інструменти тестування  
+# broker/mosquitto.conf
+listener 1883 0.0.0.0
+allow_anonymous true
+persistence true
+persistence_location /mosquitto/data/
+log_dest stdout
+log_type all
 
 ---
 
-## Acceptance criteria
-* Студент розгорнув MQTT-брокер або локально / у Docker  
-* Мінімальна конфігурація працює стабільно  
-* Студент розуміє основні поняття MQTT:
-  * Topic  
-  * Publish  
-  * Subscribe  
-  * QoS  
-* Виконано демонстрацію Publish/Subscribe через Postman або інший клієнт  
-* Усі команди, налаштування та тести описані в README.md  
-* Надано скріншоти або лог дії Publish/Subscribe (за потреби)  
-* Завдання оформлене відповідно до структури проєкту  
+# broker/docker-compose.yml
+services:
+  mqtt-broker:
+    image: eclipse-mosquitto:latest
+    container_name: mosquitto-service
+    restart: always
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    volumes:
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf
+      - mosquitto-data:/mosquitto/data
+      - mosquitto-log:/mosquitto/log
+
+volumes:
+  mosquitto-data:
+  mosquitto-log:
 
 ---
 
-## Getting started
+# .gitignore
+broker/data/
+broker/log/
+*.log
+.DS_Store
 
+---
 
-```bash
-docker compose up
+# .editorconfig
+root = true
 
-```
+[*]
+indent_style = space
+indent_size = 2
+charset = utf-8
+trim_trailing_whitespace = true
+insert_final_newline = true
 
-```
-├── stt-pz-3
-│   ├── broker
-│   │   ├── <mqtt>.conf     # конфігурація MQTT (якщо застосовується)
-│   │   ├── docker-compose.yml # варіант розгортання брокера
-│   ├── screenshots            # докази роботи Publish/Subscribe або Gateway routes
-│   ├── .editorconfig
-│   ├── .gitignore
-│   ├── README.md
-└──
+---
 
-```
-## Usfull links
+# README.md
+# STT-PZ-3
 
-[MQTT Essentials](https://www.hivemq.com/mqtt-essentials/)
+## Setup
+1. `cd broker`
+2. `docker-compose up -d`
 
-[EMQX Documentation](https://www.emqx.io/docs/en/latest/)
-
-[Eclipse Mosquitto](https://mosquitto.org/)
-
-[MQTT with Postman](https://learning.postman.com/docs/sending-mqtt-messages/intro-to-mqtt/)
-
-[NGINX API Gateway](https://docs.nginx.com/nginx/admin-guide/api-gateway/)
+## Testing
+- Broker: `localhost:1883`
+- Client: Postman / MQTT Explorer
+- Topic: `stt/pz3/#`
