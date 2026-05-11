@@ -1,63 +1,76 @@
-# Practical lesson pz-MQTT  
-# Розгортання та налаштування MQTT-брокера  
-
-> У цьому занятті студенти отримують практичні навички роботи з MQTT-брокером.  
-> Мета — навчитися розгортати брокер,та обмін повідомленнями за допомогою публікації/підписки.
-
+Practical lesson pz-MQTT
+Розгортання та налаштування MQTT-брокера
+> Створено локальне розгортання MQTT-брокера Eclipse Mosquitto у Docker з прикладами публікації та підписки.
 ---
-
-## What need to do:
-* Розгорнути MQTT-брокер (Mosquitto / EMQX / HiveMQ)
-* Налаштувати базову конфігурацію сервісу  
-* Ознайомитись із принципами роботи MQTT-протоколу  
-* Виконати публікацію та підписку на MQTT-топіки через Postman або інший MQTT-клієнт  
-* Перевірити працездатність сервісу через інструменти тестування  
-
+Що зроблено
+Розгорнуто MQTT-брокер Eclipse Mosquitto у Docker
+Налаштовано базову конфігурацію через `broker/mosquitto.conf`
+Продемонстровано публікацію та підписку на топік
+Описано команди та спосіб перевірки у README.md
 ---
-
-## Acceptance criteria
-* Студент розгорнув MQTT-брокер або локально / у Docker  
-* Мінімальна конфігурація працює стабільно  
-* Студент розуміє основні поняття MQTT:
-  * Topic  
-  * Publish  
-  * Subscribe  
-  * QoS  
-* Виконано демонстрацію Publish/Subscribe через Postman або інший клієнт  
-* Усі команди, налаштування та тести описані в README.md  
-* Надано скріншоти або лог дії Publish/Subscribe (за потреби)  
-* Завдання оформлене відповідно до структури проєкту  
-
+Структура проєкту
+```
+├── broker
+│   ├── mosquitto.conf       # конфігурація MQTT
+│   ├── data                 # збереження стану брокера
+│   ├── log                  # логи брокера
+├── screenshots              # (опціонально) лог або підтвердження роботи
+├── docker-compose.yml      # розгортання брокера
+├── README.md
+```
 ---
-
-## Getting started
-
-
+Розгортання
+Встановіть Docker.
+Перейдіть до каталогу `pz-MQTT-main`.
+Запустіть:
 ```bash
-docker compose up
-
+docker compose up -d
 ```
-
+Перевірте, що брокер запустився:
+```bash
+docker compose ps
 ```
-├── stt-pz-3
-│   ├── broker
-│   │   ├── <mqtt>.conf     # конфігурація MQTT (якщо застосовується)
-│   │   ├── docker-compose.yml # варіант розгортання брокера
-│   ├── screenshots            # докази роботи Publish/Subscribe або Gateway routes
-│   ├── .editorconfig
-│   ├── .gitignore
-│   ├── README.md
-└──
-
+Подивіться лог для підтвердження роботи:
+```bash
+docker compose logs -f broker
 ```
-## Usfull links
-
-[MQTT Essentials](https://www.hivemq.com/mqtt-essentials/)
-
-[EMQX Documentation](https://www.emqx.io/docs/en/latest/)
-
-[Eclipse Mosquitto](https://mosquitto.org/)
-
-[MQTT with Postman](https://learning.postman.com/docs/sending-mqtt-messages/intro-to-mqtt/)
-
-[NGINX API Gateway](https://docs.nginx.com/nginx/admin-guide/api-gateway/)
+---
+Конфігурація
+Файл `broker/mosquitto.conf` містить базові налаштування:
+`persistence true` — зберігання стану
+`listener 1883` — MQTT TCP порт
+`listener 9001` — порт WebSockets
+`allow_anonymous true` — без авторизації для локального тесту
+---
+Приклад Publish/Subscribe
+Підписка на топік
+```bash
+docker exec -it mqtt-broker mosquitto_sub -h localhost -t "library/events" -v
+```
+Публікація повідомлення
+```bash
+docker exec -it mqtt-broker mosquitto_pub -h localhost -t "library/events" -m "Новий запис про книгу"
+```
+Очікуваний результат
+У терміналі підписки має з’явитись:
+```
+library/events Новий запис про книгу
+```
+---
+Основні поняття MQTT
+`Topic` — ієрархічна адреса для обміну повідомленнями
+`Publish` — відправка повідомлення на топік
+`Subscribe` — підписка на отримання повідомлень з топіка
+`QoS` — рівень доставки повідомлень
+---
+Завершення
+Зупинити брокер:
+```bash
+docker compose down
+```
+За потреби можна підключитися до брокера з будь-якого MQTT-клієнта, наприклад Postman, MQTT Explorer або MQTT.fx, використовуючи `localhost:1883`.
+---
+Корисні посилання
+MQTT Essentials
+Eclipse Mosquitto
+MQTT with Postman
