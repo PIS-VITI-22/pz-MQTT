@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>MQTT Client — pz-MQTT</title>
+  <script src="https://unpkg.com/mqtt@5/dist/mqtt.min.js"></script>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Segoe UI',sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh;padding:24px}
+    h1{font-size:20px;margin-bottom:4px;color:#38bdf8}
+    .sub{font-size:13px;color:#64748b;margin-bottom:24px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:1100px}
+    .card{background:#1e293b;border-radius:12px;padding:20px;border:1px solid #334155}
+    .card h2{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:#64748b;margin-bottom:14px}
+    label{font-size:12px;color:#94a3b8;display:block;margin-bottom:4px;margin-top:10px}
+    input,select{width:100%;padding:8px 10px;background:#0f172a;border:1px solid #334155;border-radius:6px;color:#e2e8f0;font-size:13px}
+    input:focus,select:focus{outline:none;border-color:#38bdf8}
+    .row{display:flex;gap:8px}
+    .row input{flex:1}
+    button{padding:9px 18px;border:none;border-radius:6px;cursor:pointer;font-size:13px;font-weight:600;transition:.15s}
+    .btn-primary{background:#0ea5e9;color:#fff} .btn-primary:hover{background:#0284c7}
+    .btn-success{background:#22c55e;color:#fff} .btn-success:hover{background:#16a34a}
+    .btn-danger {background:#ef4444;color:#fff} .btn-danger:hover{background:#dc2626}
+    .btn-outline{background:transparent;color:#94a3b8;border:1px solid #334155} .btn-outline:hover{border-color:#38bdf8;color:#38bdf8}
+    #log{grid-column:1/-1;background:#1e293b;border-radius:12px;border:1px solid #334155;padding:16px;max-height:320px;overflow-y:auto}
+    .entry{font-size:12px;font-family:'Cascadia Code','Consolas',monospace;padding:4px 0;border-bottom:1px solid #1e293b}
+    .entry.recv{color:#4ade80} .entry.send{color:#38bdf8} .entry.info{color:#f59e0b} .entry.err{color:#f87171}
+    .dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:6px}
+    .dot.on{background:#22c55e;box-shadow:0 0 6px #22c55e} .dot.off{background:#64748b} .dot.blink{background:#f59e0b;animation:blink 1s infinite}
+    @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+    .status-bar{display:flex;align-items:center;gap:8px;margin-bottom:16px;font-size:13px}
+    #msgCount{font-size:11px;color:#64748b;margin-left:auto}
+    .tag{background:#0f172a;border:1px solid #334155;border-radius:4px;padding:2px 8px;font-size:11px;color:#94a3b8;margin:2px;display:inline-block;cursor:pointer}
+    .tag:hover{border-color:#38bdf8;color:#38bdf8}
+    .qos-info{font-size:11px;color:#64748b;margin-top:4px}
+  </style>
+</head>
+<body>
+  <h1>🔌 MQTT Client</h1>
+  <p class="sub">pz-MQTT — Eclipse Mosquitto WebSocket Client · broker: ws://localhost:9001</p>
+
+  <div class="grid">
+
+    <!-- Connection -->
+    <div class="card">
+      <h2>Connection</h2>
+      <div class="status-bar">
+        <span class="dot off" id="dot"></span>
+        <span id="statusText">Disconnected</span>
+        <span id="msgCount">0 messages</span>
+      </div>
+      <label>Broker URL (WebSocket)</label>
+      <input id="url" value="ws://localhost:9001">
+      <label>Client ID</label>
+      <input id="clientId" value="browser-client-1">
+      <label>Clean Session</label>
+      <select id="clean"><option value="true">true (no persistent session)</option><option value="false">false (persistent)</option></select>
+      <div style="margin-top:14px;display:flex;gap:8px">
+        <button class="btn-primary" onclick="connect()" id="btnConnect">Connect</button>
+        <button class="btn-danger"  onclick="disconnect()" id="btnDisconnect" disabled>Disconnect</button>
+      </div>
+    </div>
+
+    <!-- Subscribe -->
+    <div class="card">
+      <h2>Subscribe</h2>
+      <label>Topic (wildcards: # and + supported)</label>
+      <div class="row">
+        <input id="subTopic" value="test/#">
+        <select id="subQos" style="width:80px"><option value="0">QoS 0</option><option value="1" selected>QoS 1</option><option value="2">QoS 2</option></select>
+      </div>
+      <div class="qos-info">QoS 0 = at most once · QoS 1 = at least once · QoS 2 = exactly once</div>
+      <div style="margin-top:10px">
+        <span class="tag" onclick="setSubTopic('#')">  #  </span>
+        <span class="tag" onclick="setSubTopic('test/#')">test/#</span>
+        <span class="tag" onclick="setSubTopic('sensor/+/data')">sensor/+/data</span>
+        <span class="tag" onclick="setSubTopic('alerts/#')">alerts/#</span>
+      </div>
+      <div style="margin-top:12px;display:flex;gap:8px">
+        <button class="btn-success" onclick="subscribe()">▶ Subscribe</button>
+        <button class="btn-outline"  onclick="unsubscribe()">✕ Unsubscribe</button>
+      </div>
+      <div id="activeSubs" style="margin-top:10px;font-size:11px;color:#64748b"></div>
+    </div>
+
+    <!-- Publish -->
+    <div class="card" style="grid-column:1/-1">
+      <h2>Publish</h2>
+      <div style="display:grid;grid-template-columns:2fr 1fr 80px 80px 80px;gap:10px;align-items:end">
+        <div>
+          <label>Topic</label>
+          <input id="pubTopic" value="test/messages">
+        </div>
+        <div>
+          <label>Payload</label>
+          <input id="payload" value='{"message":"Hello MQTT!","ts":"2024-01-01"}' onkeydown="if(event.key==='Enter')publish()">
+        </div>
+        <div>
+          <label>QoS</label>
+          <select id="pubQos"><option value="0">0</option><option value="1" selected>1</option><option value="2">2</option></select>
+        </div>
+        <div>
+          <label>Retain</label>
+          <select id="retain"><option value="false">false</option><option value="true">true</option></select>
+        </div>
+        <div>
+          <button class="btn-primary" onclick="publish()" style="width:100%;margin-top:20px">Publish</button>
+        </div>
+      </div>
+      <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:4px">
+        <span class="tag" onclick="quickPublish('test/messages','Hello MQTT!')">Hello MQTT!</span>
+        <span class="tag" onclick="quickPublish('sensor/temp/data','{&quot;value&quot;:22.5,&quot;unit&quot;:&quot;C&quot;}')">Sensor temp</span>
+        <span class="tag" onclick="quickPublish('alerts/fire','{&quot;level&quot;:&quot;critical&quot;}')">Alert fire</span>
+        <span class="tag" onclick="quickPublish('service/status','{&quot;status&quot;:&quot;running&quot;}')">Service status</span>
+      </div>
+    </div>
+
+    <!-- Log -->
+    <div id="log">
+      <div class="entry info">[system] Open connection to start — broker: ws://localhost:9001</div>
+    </div>
+
+  </div>
+
+  <script>
+    let client = null;
+    let msgCount = 0;
+    const subs = new Set();
+
+    function connect() {
+      const url      = document.getElementById('url').value;
+      const clientId = document.getElementById('clientId').value;
+      const clean    = document.getElementById('clean').value === 'true';
+
+      setDot('blink');
+      addLog('info', `Connecting to ${url}...`);
+
+      client = mqtt.connect(url, { clientId, clean, reconnectPeriod: 0 });
+
+      client.on('connect', () => {
+        setDot('on');
+        document.getElementById('statusText').textContent = `Connected — ${url}`;
+        document.getElementById('btnConnect').disabled = true;
+        document.getElementById('btnDisconnect').disabled = false;
+        addLog('info', `✅ Connected as "${clientId}"`);
+      });
+
+      client.on('message', (topic, payload) => {
+        msgCount++;
+        document.getElementById('msgCount').textContent = `${msgCount} messages`;
+        let body = payload.toString();
+        try { body = JSON.stringify(JSON.parse(body), null, 0); } catch(_) {}
+        addLog('recv', `◀ [${topic}] ${body}`);
+      });
+
+      client.on('error',  e  => { setDot('off'); addLog('err', `❌ ${e.message}`); });
+      client.on('close',  () => { setDot('off'); document.getElementById('statusText').textContent = 'Disconnected'; document.getElementById('btnConnect').disabled = false; document.getElementById('btnDisconnect').disabled = true; addLog('info', '🔴 Connection closed'); });
+      client.on('reconnect', () => { setDot('blink'); addLog('info', 'Reconnecting...'); });
+    }
+
+    function disconnect() {
+      client?.end(true);
+      subs.clear();
+      updateSubDisplay();
+    }
+
+    function subscribe() {
+      if (!client?.connected) return alert('Connect first');
+      const topic = document.getElementById('subTopic').value;
+      const qos   = parseInt(document.getElementById('subQos').value);
+      client.subscribe(topic, { qos }, err => {
+        if (err) { addLog('err', `Subscribe error: ${err.message}`); return; }
+        subs.add(`${topic} [QoS${qos}]`);
+        updateSubDisplay();
+        addLog('info', `📥 Subscribed to "${topic}" [QoS ${qos}]`);
+      });
+    }
+
+    function unsubscribe() {
+      if (!client?.connected) return;
+      const topic = document.getElementById('subTopic').value;
+      client.unsubscribe(topic, () => {
+        subs.delete([...subs].find(s => s.startsWith(topic)) || '');
+        updateSubDisplay();
+        addLog('info', `🔕 Unsubscribed from "${topic}"`);
+      });
+    }
+
+    function publish() {
+      if (!client?.connected) return alert('Connect first');
+      const topic   = document.getElementById('pubTopic').value;
+      const payload = document.getElementById('payload').value;
+      const qos     = parseInt(document.getElementById('pubQos').value);
+      const retain  = document.getElementById('retain').value === 'true';
+      client.publish(topic, payload, { qos, retain }, err => {
+        if (err) addLog('err', `Publish error: ${err.message}`);
+        else addLog('send', `▶ [${topic}] ${payload} [QoS:${qos}${retain?' retain':''}]`);
+      });
+    }
+
+    function quickPublish(topic, payload) {
+      document.getElementById('pubTopic').value = topic;
+      document.getElementById('payload').value = payload;
+      publish();
+    }
+
+    function setSubTopic(t) { document.getElementById('subTopic').value = t; }
+    function updateSubDisplay() { document.getElementById('activeSubs').innerHTML = [...subs].map(s=>`<span class="tag" style="color:#4ade80">${s}</span>`).join('') || '<span style="color:#475569">No active subscriptions</span>'; }
+    function setDot(state) { document.getElementById('dot').className = `dot ${state}`; }
+    function addLog(type, msg) {
+      const div = document.getElementById('log');
+      const el  = document.createElement('div');
+      el.className = `entry ${type}`;
+      el.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
+      div.appendChild(el);
+      div.scrollTop = div.scrollHeight;
+    }
+  </script>
+</body>
+</html>
