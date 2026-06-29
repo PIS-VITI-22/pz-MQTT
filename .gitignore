@@ -1,0 +1,5 @@
+node_modules/
+.env
+*.log
+mosquitto_data/
+mosquitto_log/
