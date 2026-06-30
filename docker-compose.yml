@@ -1,0 +1,16 @@
+services:
+  mqtt-broker:
+    image: eclipse-mosquitto:latest
+    container_name: mosquitto-pz
+    ports:
+      - "1883:1883"   # Стандартний порт
+      - "9001:9001"   # Порт для веб-сокетів (Postman може його потребувати)
+    volumes:
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf
+  sender-service:
+    image: nginx:alpine
+    container_name: nginx-sender
+    ports:
+      - "8081:80"
+    volumes:
+      - ./sender/:/usr/share/nginx/html:ro
