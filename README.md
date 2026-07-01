@@ -1,63 +1,92 @@
-# Practical lesson pz-MQTT  
-# Розгортання та налаштування MQTT-брокера  
+# Практичне заняття «pz-MQTT»: розгортання та налаштування MQTT-брокера
 
-> У цьому занятті студенти отримують практичні навички роботи з MQTT-брокером.  
-> Мета — навчитися розгортати брокер,та обмін повідомленнями за допомогою публікації/підписки.
+## Виконав
 
----
+Бахлов Єген
 
-## What need to do:
-* Розгорнути MQTT-брокер (Mosquitto / EMQX / HiveMQ)
-* Налаштувати базову конфігурацію сервісу  
-* Ознайомитись із принципами роботи MQTT-протоколу  
-* Виконати публікацію та підписку на MQTT-топіки через Postman або інший MQTT-клієнт  
-* Перевірити працездатність сервісу через інструменти тестування  
+## Реалізація
 
----
+У Docker Compose розгортаються:
 
-## Acceptance criteria
-* Студент розгорнув MQTT-брокер або локально / у Docker  
-* Мінімальна конфігурація працює стабільно  
-* Студент розуміє основні поняття MQTT:
-  * Topic  
-  * Publish  
-  * Subscribe  
-  * QoS  
-* Виконано демонстрацію Publish/Subscribe через Postman або інший клієнт  
-* Усі команди, налаштування та тести описані в README.md  
-* Надано скріншоти або лог дії Publish/Subscribe (за потреби)  
-* Завдання оформлене відповідно до структури проєкту  
+- **Eclipse Mosquitto** — MQTT-брокер;
+- **Sender** — окремий Nginx-сервіс із MQTT.js для публікації повідомлень;
+- **Subscribe** — окремий Nginx-сервіс із MQTT.js для отримання повідомлень.
 
----
+Брокер приймає звичайні MQTT-з'єднання на порту `1883` та MQTT over WebSocket на порту `9001`. Для навчального локального середовища дозволені анонімні підключення. Sender доступний на порту `8081`, Subscribe — на `8082`.
 
-## Getting started
+## Основні поняття MQTT
 
+- **Topic** — іменований канал обміну повідомленнями, наприклад `bahlov/test/channel`.
+- **Publish** — надсилання повідомлення у вибраний topic.
+- **Subscribe** — підписка клієнта на topic для отримання повідомлень.
+- **QoS** — рівень гарантії доставки: `0` — не більше одного разу, `1` — щонайменше один раз, `2` — рівно один раз. У вебклієнтах використано QoS 0.
+
+## Запуск
+
+Потрібні Docker та Docker Compose. У корені проєкту виконайте:
 
 ```bash
-docker compose up
-
+docker compose up -d
+docker compose ps
 ```
 
+Після запуску відкрийте у двох вкладках:
+
+- sender: <http://localhost:8081/>;
+- subscribe: <http://localhost:8082/>.
+
+Subscribe автоматично підписується на `bahlov/test/channel`. Введіть текст на сторінці Sender і натисніть **«Відправити»** — повідомлення з'явиться у Subscribe.
+
+Зупинка сервісів:
+
+```bash
+docker compose down
 ```
-├── stt-pz-3
-│   ├── broker
-│   │   ├── <mqtt>.conf     # конфігурація MQTT (якщо застосовується)
-│   │   ├── docker-compose.yml # варіант розгортання брокера
-│   ├── screenshots            # докази роботи Publish/Subscribe або Gateway routes
-│   ├── .editorconfig
-│   ├── .gitignore
-│   ├── README.md
-└──
 
+## Перевірка через консоль
+
+Окремо запустіть підписника (команда очікуватиме повідомлення):
+
+```bash
+docker compose exec mqtt-broker \
+  mosquitto_sub -h localhost -t bahlov/test/channel -q 0 -v
 ```
-## Usfull links
 
-[MQTT Essentials](https://www.hivemq.com/mqtt-essentials/)
+В іншому терміналі опублікуйте повідомлення:
 
-[EMQX Documentation](https://www.emqx.io/docs/en/latest/)
+```bash
+docker compose exec mqtt-broker \
+  mosquitto_pub -h localhost -t bahlov/test/channel -q 0 -m "Hello MQTT"
+```
 
-[Eclipse Mosquitto](https://mosquitto.org/)
+Очікуваний лог підписника:
 
-[MQTT with Postman](https://learning.postman.com/docs/sending-mqtt-messages/intro-to-mqtt/)
+```text
+bahlov/test/channel Hello MQTT
+```
 
-[NGINX API Gateway](https://docs.nginx.com/nginx/admin-guide/api-gateway/)
+Стан брокера та його журнал можна перевірити командами:
+
+```bash
+docker compose ps
+docker compose logs mqtt-broker
+```
+
+Для Postman створіть **MQTT Request**, підключіться до `mqtt://localhost:1883`, підпишіться на `bahlov/test/channel` і опублікуйте повідомлення у той самий topic із QoS 0.
+
+## Структура проєкту
+
+```text
+.
+├── broker
+│   └── mosquitto.conf
+├── sender
+│   └── index.html          # сервіс публікації
+├── subscribe
+│   └── index.html          # сервіс підписки
+├── screenshots            # докази ручної перевірки (за наявності)
+├── docker-compose.yml
+└── README.md
+```
+
+> Анонімний доступ доречний лише для локальної навчальної роботи. У production необхідно налаштувати автентифікацію, ACL і TLS.
