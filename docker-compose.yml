@@ -1,0 +1,30 @@
+name: pz-mqtt-bahlov
+
+services:
+  mqtt-broker:
+    image: eclipse-mosquitto:2
+    container_name: mosquitto-broker
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    volumes:
+      - ./broker/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+    restart: unless-stopped
+
+  sender:
+    image: nginx:alpine
+    container_name: mqtt-sender
+    ports:
+      - "8081:80"
+    volumes:
+      - ./sender:/usr/share/nginx/html:ro
+    restart: unless-stopped
+
+  subscribe:
+    image: nginx:alpine
+    container_name: mqtt-subscribe
+    ports:
+      - "8085:80"
+    volumes:
+      - ./subscribe:/usr/share/nginx/html:ro
+    restart: unless-stopped
